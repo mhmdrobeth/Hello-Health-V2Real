@@ -1,0 +1,26 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "binary"
+  url        = env("DATABASE_URL")
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id    Int    @id @default(autoincrement())
+  email String @unique
+  name  String
+
+  @@map("pengguna")
+}
+
+
+model Admin {
+  id    Int    @id @default(autoincrement())
+  email String @unique
+  admin  String
+
+  @@map("administrasi")
+}
